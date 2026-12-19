@@ -296,6 +296,7 @@
       background-image: radial-gradient(circle at 12% 18%,#dff6ff 0 1px,transparent 2px),radial-gradient(circle at 72% 34%,#dff6ff 0 1.5px,transparent 2.5px),radial-gradient(circle at 42% 76%,#dff6ff 0 1px,transparent 2px),radial-gradient(circle at 88% 82%,#dff6ff 0 1px,transparent 2px);
       background-size:190px 190px,260px 260px,220px 220px,300px 300px; }
     #root, #app, main { position:relative; z-index:1; }
+    .bukovel-profile-header-clear h1,.bukovel-profile-header-clear .text-xs,.bukovel-profile-header-clear .text-sm { text-shadow:0 1px 5px rgba(0,0,0,.72); }
     .bukovel-winter-banner { background:linear-gradient(105deg,rgba(8,31,57,.96),rgba(17,68,105,.78)),radial-gradient(circle at 82% 50%,rgba(180,232,255,.3),transparent 30%); border:1px solid rgba(148,211,255,.28); box-shadow:0 18px 45px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.08); }
     .bukovel-profile-nft { display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 8px;border-radius:12px;background:linear-gradient(145deg,rgba(117,190,239,.22),rgba(15,48,78,.9));border:1px solid rgba(160,220,255,.42);box-shadow:0 5px 16px rgba(0,0,0,.22);transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;transform-style:preserve-3d; }
     .bukovel-profile-nft:hover { transform:translateY(-3px) perspective(500px) rotateX(7deg) rotateY(-7deg);box-shadow:0 10px 24px rgba(20,150,230,.22),0 0 18px rgba(130,210,255,.2);filter:brightness(1.18); }
@@ -3422,10 +3423,11 @@
               <div className="space-y-6">
                 <div
                   style={{
-                    background: 'linear-gradient(110deg, rgba(7,25,47,.98), rgba(17,63,99,.92) 58%, rgba(8,29,53,.96))',
-                    boxShadow: '0 18px 45px rgba(0,0,0,.25)'
+                    background: 'transparent',
+                    boxShadow: 'none',
+                    border: 'none'
                   }}
-                  className="relative overflow-hidden rounded-3xl border border-sky-200/25 p-6 sm:p-8 bukovel-winter-banner"
+                  className="relative overflow-visible p-0 bukovel-profile-header-clear"
                 >
                   <div className="absolute right-8 top-4 text-6xl opacity-25 pointer-events-none">❄️</div>
                   <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
