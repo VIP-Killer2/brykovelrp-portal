@@ -309,6 +309,88 @@
     @keyframes nftFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
     @media(prefers-reduced-motion:reduce){.nft-art-svg{animation:none}}
 
+
+    /* Повноекранне живе зимове тло: м'яке полярне сяйво, зорі та сніг. */
+    body {
+      background: radial-gradient(ellipse at 50% 0%, #123d63 0%, #08172b 48%, #050a13 100%) !important;
+      background-attachment: fixed !important;
+      isolation: isolate;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .48;
+      background-image:
+        radial-gradient(circle at 12% 18%, #e8f8ff 0 1px, transparent 2px),
+        radial-gradient(circle at 72% 34%, #dff6ff 0 1.5px, transparent 2.5px),
+        radial-gradient(circle at 42% 76%, #dff6ff 0 1px, transparent 2px),
+        radial-gradient(circle at 88% 82%, #dff6ff 0 1px, transparent 2px);
+      background-size: 190px 190px, 260px 260px, 220px 220px, 300px 300px;
+      animation: portalStarDrift 42s linear infinite;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: -18%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .78;
+      filter: blur(28px) saturate(1.2);
+      background:
+        radial-gradient(ellipse 42% 20% at 18% 28%, rgba(22, 190, 220, .27), transparent 72%),
+        radial-gradient(ellipse 48% 22% at 68% 20%, rgba(35, 115, 220, .28), transparent 72%),
+        radial-gradient(ellipse 40% 24% at 82% 66%, rgba(40, 205, 190, .16), transparent 72%),
+        radial-gradient(ellipse 45% 20% at 30% 78%, rgba(65, 110, 220, .18), transparent 72%);
+      background-size: 140% 140%;
+      animation: portalAuroraFlow 24s ease-in-out infinite alternate;
+    }
+    #root { position: relative; z-index: 1; }
+    .portal-app-shell { isolation: isolate; background-color: transparent !important; }
+    .winter-live-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(5, 18, 38, .08), rgba(4, 12, 26, .2)),
+        radial-gradient(ellipse at 18% 25%, rgba(25, 190, 215, .11), transparent 38%),
+        radial-gradient(ellipse at 80% 18%, rgba(50, 115, 235, .13), transparent 42%);
+    }
+    .winter-live-layer::before {
+      content: "";
+      position: absolute;
+      inset: -20% 0 0;
+      opacity: .48;
+      background-image:
+        radial-gradient(circle, rgba(235,249,255,.9) 0 1px, transparent 1.8px),
+        radial-gradient(circle, rgba(220,242,255,.7) 0 1.2px, transparent 2px),
+        radial-gradient(circle, rgba(255,255,255,.55) 0 .8px, transparent 1.8px);
+      background-size: 130px 150px, 210px 230px, 290px 310px;
+      background-position: 0 0, 40px 70px, 90px 20px;
+      animation: portalSnowDrift 32s linear infinite;
+    }
+    .portal-app-shell > :not(.winter-live-layer) { position: relative; z-index: 1; }
+    @keyframes portalSnowDrift {
+      from { background-position: 0 -160px, 40px -230px, 90px -310px; }
+      to { background-position: 24px 100vh, 12px 100vh, 35px 100vh; }
+    }
+    @keyframes portalAuroraFlow {
+      0% { transform: translate3d(-2%, -1%, 0) rotate(-3deg) scale(1); background-position: 0% 40%; }
+      50% { transform: translate3d(2%, 1%, 0) rotate(2deg) scale(1.06); background-position: 100% 55%; }
+      100% { transform: translate3d(-1%, 2%, 0) rotate(-1deg) scale(1.02); background-position: 40% 100%; }
+    }
+    @keyframes portalStarDrift {
+      from { background-position: 0 0, 0 0, 0 0, 0 0; }
+      to { background-position: 0 190px, 0 260px, 0 220px, 0 300px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body::before, body::after, .winter-live-layer::before { animation: none !important; }
+    }
+
 </style>
 </head>
 <body class="bg-[#07090e] text-slate-100 antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
@@ -3300,15 +3382,18 @@
                   <h1 className="mt-2 text-2xl sm:text-3xl font-black text-white">{lang === 'ua' ? 'Перевірка посвідчення працівника' : 'Проверка удостоверения сотрудника'}</h1>
                   <p className="mt-2 text-sm text-slate-300">{lang === 'ua' ? 'Введіть номер службового посвідчення, який працівник назвав під час рольової взаємодії. Пошук доступний усім гравцям.' : 'Введите номер служебного удостоверения, который сотрудник назвал во время ролевого взаимодействия. Поиск доступен всем игрокам.'}</p>
                   <label className="mt-5 block text-xs font-bold text-cyan-100">{lang === 'ua' ? 'Номер посвідчення' : 'Номер удостоверения'}</label>
-                  <input value={employeeSearch} onChange={e => setEmployeeSearch(e.target.value.toUpperCase())} placeholder="BR-XXXXXXXX" autoComplete="off" className="mt-2 w-full rounded-2xl border border-cyan-300/25 bg-[#070d18] px-4 py-4 text-lg font-black tracking-widest text-white placeholder:text-slate-600 focus:border-cyan-300" />
-                  <p className="mt-2 text-xs text-slate-500">{lang === 'ua' ? 'Приклад формату: BR-12AB34CD. У пошуку використовуються лише публічні службові дані.' : 'Пример формата: BR-12AB34CD. В поиске используются только публичные служебные данные.'}</p>
+                  <input value={employeeSearch} onChange={e => setEmployeeSearch(e.target.value.toUpperCase())} placeholder="41555_HOV" autoComplete="off" className="mt-2 w-full rounded-2xl border border-cyan-300/25 bg-[#070d18] px-4 py-4 text-lg font-black tracking-widest text-white placeholder:text-slate-600 focus:border-cyan-300" />
+                  <p className="mt-2 text-xs text-slate-500">{lang === 'ua' ? 'Введіть номер у тому вигляді, у якому його назвав працівник (наприклад, 41555_HOV або BR-XXXXXXXX).' : 'Введите номер в том виде, в котором его назвал сотрудник (например, 41555_HOV или BR-XXXXXXXX).'}</p>
                 </section>
-                {employeeSearch.trim().replace(/^BR-/, '').replace(/[^A-Z0-9]/gi, '').length >= 8 && (() => {
-                  const query = employeeSearch.trim().toUpperCase().replace(/^BR-/, '').replace(/[^A-Z0-9]/g, '');
+                {employeeSearch.trim().replace(/^BR-/i, '').replace(/[^A-Z0-9]/gi, '').length >= 8 && (() => {
+                  const normalizeServiceId = value => String(value || '').toUpperCase().replace(/^BR-/, '').replace(/[^A-Z0-9]/g, '');
+                  const query = normalizeServiceId(employeeSearch);
                   const matches = allUsers.filter(u => {
                     const isStaff = Boolean(String(u.faction || '').trim() || String(u.rank || '').trim());
-                    const id = String(u.uid || '').slice(-8).toUpperCase();
-                    return isStaff && id === query;
+                    const rawUid = String(u.uid || '').toUpperCase();
+                    const idCandidates = [rawUid.slice(-8), rawUid.slice(-9), rawUid.slice(-10)].map(normalizeServiceId);
+                    const storedId = normalizeServiceId(u.serviceId || u.badgeNumber || u.employeeId || '');
+                    return isStaff && (idCandidates.includes(query) || (storedId && storedId === query));
                   });
                   return matches.length ? matches.map(u => (
                     <article key={u.uid} className="rounded-2xl border border-emerald-300/25 bg-[#0b1725]/95 p-5 shadow-xl">
@@ -3319,7 +3404,7 @@
                         <div className="min-w-0">
                           <div className="text-xs font-bold uppercase tracking-wider text-emerald-300">{lang === 'ua' ? 'Посвідчення підтверджено' : 'Удостоверение подтверждено'}</div>
                           <h2 className="mt-1 break-words text-xl font-black text-white">{u.nickname}</h2>
-                          <div className="text-sm text-cyan-200">BR-{String(u.uid || '').slice(-8).toUpperCase()}</div>
+                          <div className="text-sm text-cyan-200">{String(u.serviceId || u.badgeNumber || u.employeeId || String(u.uid || '').slice(-9)).toUpperCase()}</div>
                         </div>
                       </div>
                       <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -3367,7 +3452,7 @@
                             {t.cabinet.regDate}:{' '}
                             <strong>{new Date(currentUserProfile.createdAt).toLocaleDateString()}</strong>
                           </span>
-                          <span><span className="text-cyan-200">{lang === 'ua' ? 'Посвідчення' : 'Удостоверение'}:</span> <strong className="font-mono">BR-{String(currentUserProfile.uid || '').slice(-8).toUpperCase()}</strong></span>
+                          <span><span className="text-cyan-200">{lang === 'ua' ? 'Посвідчення' : 'Удостоверение'}:</span> <strong className="font-mono">{String(currentUserProfile.serviceId || currentUserProfile.badgeNumber || currentUserProfile.employeeId || String(currentUserProfile.uid || '').slice(-9)).toUpperCase()}</strong></span>
                           <span>
                             {t.cabinet.faction}:{' '}
                             <strong className="text-cyan-300">
