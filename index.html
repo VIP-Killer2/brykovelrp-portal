@@ -297,6 +297,23 @@
       background-size:190px 190px,260px 260px,220px 220px,300px 300px; }
     #root, #app, main { position:relative; z-index:1; }
     .bukovel-profile-header-clear h1,.bukovel-profile-header-clear .text-xs,.bukovel-profile-header-clear .text-sm { text-shadow:0 1px 5px rgba(0,0,0,.72); }
+    /* Профіль без темної панелі: прозорий контейнер і жодної рамки/тіні. */
+    .bukovel-profile-header-clear,
+    .bukovel-profile-header-clear:before,
+    .bukovel-profile-header-clear:after {
+      background: transparent !important; background-color: transparent !important;
+      border: 0 !important; outline: 0 !important; box-shadow: none !important;
+      filter: none !important;
+    }
+    .bukovel-profile-header-clear { position:relative !important; isolation:isolate; min-height:190px; }
+    .bukovel-profile-header-clear .nft-profile-float-layer { position:absolute; inset:0; z-index:0; pointer-events:none; overflow:visible; }
+    .bukovel-profile-header-clear .nft-profile-float { position:absolute; display:grid; place-items:center; width:42px; height:42px; border-radius:15px; font-size:25px; background:radial-gradient(circle,rgba(13,42,70,.55),rgba(8,20,36,.12) 72%,transparent); border:1px solid rgba(145,220,255,.25); box-shadow:0 0 22px var(--nft-glow,rgba(100,210,255,.4)); animation:nftProfileDrift 5.5s ease-in-out infinite; opacity:.9; }
+    .bukovel-profile-header-clear .nft-profile-float:nth-child(2n) { animation-duration:6.8s; }
+    .bukovel-profile-header-clear .nft-profile-float:nth-child(3n) { animation-duration:7.6s; }
+    @keyframes nftProfileDrift { 0%,100%{transform:translate3d(0,0,0) rotate(-7deg)} 50%{transform:translate3d(8px,-15px,0) rotate(9deg)} }
+    @media(prefers-reduced-motion:reduce){.bukovel-profile-header-clear .nft-profile-float{animation:none}}
+    /* Не дозволяємо загальному стилю карток малювати фон навколо шапки профілю. */
+    main :has(> .bukovel-profile-header-clear) { background:transparent !important; border-color:transparent !important; box-shadow:none !important; }
     .bukovel-winter-banner { background:linear-gradient(105deg,rgba(8,31,57,.96),rgba(17,68,105,.78)),radial-gradient(circle at 82% 50%,rgba(180,232,255,.3),transparent 30%); border:1px solid rgba(148,211,255,.28); box-shadow:0 18px 45px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.08); }
     .bukovel-profile-nft { display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 8px;border-radius:12px;background:linear-gradient(145deg,rgba(117,190,239,.22),rgba(15,48,78,.9));border:1px solid rgba(160,220,255,.42);box-shadow:0 5px 16px rgba(0,0,0,.22);transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;transform-style:preserve-3d; }
     .bukovel-profile-nft:hover { transform:translateY(-3px) perspective(500px) rotateX(7deg) rotateY(-7deg);box-shadow:0 10px 24px rgba(20,150,230,.22),0 0 18px rgba(130,210,255,.2);filter:brightness(1.18); }
@@ -3430,16 +3447,19 @@
                   className="relative overflow-visible p-0 bukovel-profile-header-clear"
                 >
                   <div className="absolute right-8 top-4 text-6xl opacity-25 pointer-events-none">❄️</div>
+                  <div className="nft-profile-float-layer" aria-hidden="true">
+                    {equippedUserThemes.slice(0,6).map((theme,index) => {
+                      const spots = [
+                        {left:'22%',top:'5%'},{left:'43%',top:'62%'},{left:'61%',top:'8%'},
+                        {left:'76%',top:'58%'},{left:'89%',top:'12%'},{left:'34%',top:'76%'}
+                      ];
+                      return <span key={theme.id} className="nft-profile-float" style={{...spots[index], '--nft-glow':theme.borderGlow || 'rgba(100,210,255,.4)', animationDelay:`${index * -.8}s`}} title={lang === 'ua' ? theme.nameUa : theme.nameRu}>{theme.emoji || '✦'}</span>;
+                    })}
+                  </div>
                   <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                     <div className="flex items-center gap-5">
-                      <div className="nft-orbit-stage w-24 h-24 shrink-0">
-                        <div className="absolute inset-2 rounded-2xl bg-[#090d16]/90 border-2 border-cyan-400/60 overflow-hidden flex items-center justify-center shadow-[0_0_24px_rgba(34,211,238,.18)]">
-                          {currentUserProfile.avatarUrl ? <img src={currentUserProfile.avatarUrl} alt="Avatar" className="w-full h-full object-cover" /> : <User className="w-9 h-9 text-cyan-300" />}
-                        </div>
-                        {equippedUserThemes.slice(0,6).map((theme,index) => {
-                          const positions = [{top:'-3px',left:'-3px'},{top:'-3px',right:'-3px'},{bottom:'-3px',left:'-3px'},{bottom:'-3px',right:'-3px'},{top:'38%',left:'-12px'},{top:'38%',right:'-12px'}];
-                          return <span key={theme.id} className="nft-orbit-item" style={{...positions[index], '--nft-glow':theme.borderGlow || '#8bdcff', animationDelay:`${index * -.55}s`}} title={lang === 'ua' ? theme.nameUa : theme.nameRu}>{theme.emoji || '✦'}</span>;
-                        })}
+                      <div className="relative w-24 h-24 shrink-0 rounded-2xl overflow-hidden border-2 border-cyan-400/60 bg-[#090d16]/70 shadow-[0_0_24px_rgba(34,211,238,.18)]">
+                        {currentUserProfile.avatarUrl ? <img src={currentUserProfile.avatarUrl} alt="Avatar" className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center"><User className="w-9 h-9 text-cyan-300" /></div>}
                       </div>
                       <div className="space-y-1">
                         <div className="flex flex-wrap items-center gap-2">
